@@ -168,10 +168,18 @@ class PhongActivityScene extends Scene {
         // Check for camera keys and update the camera position
         this.camera.checkKeys();
         const viewProjectionMatrix = this.camera.setupViewProjection(gl);
-
-        const cube = this.getObject('cube');
-        this.renderMultipleCubes(viewProjectionMatrix, cube, deltaTime);
-    }
+            // Send scene uniforms to the shader
+        twgl.setUniforms(programInfo, {
+            u_lightWorldPosition: this.lights[0].posArray,
+            u_ambientLight: this.lights[0].ambient,
+            u_diffuseLight: this.lights[0].diffuse,
+            u_specularLight: this.lights[0].specular,
+            u_viewWorldPosition: this.camera.posArray,
+        });
+            
+            const cube = this.getObject('cube');
+            this.renderMultipleCubes(viewProjectionMatrix, cube, deltaTime);
+        }
 
     renderMultipleCubes(
         viewProjectionMatrix: Mat4,
